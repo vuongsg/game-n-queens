@@ -3,7 +3,7 @@ import { Grid } from "@material-ui/core"
 import "./BoardView.scss"
 import { IBoardProps } from '../models/IBoardProps';
 
-export const BoardView: React.FC<IBoardProps> = (props) => {
+const BoardView: React.FC<IBoardProps> = (props) => {
     const { board, getRowClassNames, getCellClassNames, setQueen } = props;
 
     return (
@@ -11,10 +11,13 @@ export const BoardView: React.FC<IBoardProps> = (props) => {
             {board.map((row, rowIdx) =>
                 <div className={getRowClassNames(rowIdx)}>{
                     row.map((col, colIdx) =>
-                        <div className={getCellClassNames(rowIdx, colIdx)} tabIndex={0} onMouseDown={(e: any) => setQueen(e, rowIdx, colIdx)}></div>
+                        <div className={getCellClassNames(rowIdx, colIdx)} tabIndex={0} 
+                            onMouseDown={(e: any) => setQueen(e, rowIdx, colIdx)}></div>
                     )}
                 </div>
             )}
         </Grid>
     )
 }
+
+export default BoardView;

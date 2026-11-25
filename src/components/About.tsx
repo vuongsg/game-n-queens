@@ -23,8 +23,8 @@ export const About = (): ReactElement => {
                     <SnackbarContent
                         message={
                             <div style={{ lineHeight: 2, paddingTop: 60, paddingBottom: 60 }}>
-                                <p>Hi everyone, I'm <span className='impo'>Vuong Nguyen</span> - creator of this page &nbsp; ^_^</p>
-                                <p>This is the classical game for cracking your brain. Enjoy yourselves !</p>
+                                <p>Hej everyone, I'm <span className='impo'>Vuong Nguyen</span> - creator of this page &nbsp; ^_^</p>
+                                <p>This is the classical game for cracking your brain. Enjoy yourselves!</p>
                                 <p>Here is the list of my other websites:</p>
                                 <p>
                                     <a href='https://travel-world-with-vuong.netlify.app/' rel="noreferrer" target='_blank'>

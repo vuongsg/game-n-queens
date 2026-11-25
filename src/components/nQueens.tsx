@@ -5,19 +5,16 @@ import { makeStyles } from "@material-ui/core/styles";
 import { BoardState, changeBoard, changeQueen, setErrorBoard, removeErrorBoard } from "../slices/nQueens-slices";
 import { RootType } from "../store";
 import { NqueenProducer } from '../producers/nQueensProducer';
+import BoardView from './BoardView';
 import './nQueens.scss';
-import { BoardView } from './BoardView';
+import { createPortal } from 'react-dom';
 
 const useStyles = makeStyles(theme => ({
     none: {
         backgroundImage: ''
     },
     queen: {
-        backgroundImage: `url('${process.env.PUBLIC_URL + '/img/queen-piece.jpg'}')`,
-        backgroundSize: 'cover'
-    },
-    whiteQueen: {
-        backgroundImage: `url('${process.env.PUBLIC_URL + '/img/queen-white-piece.jpg'}')`,
+        backgroundImage: `url('${process.env.PUBLIC_URL + '/img/queen.png'}')`,
         backgroundSize: 'cover'
     },
     ul: {
@@ -48,6 +45,34 @@ export const Nqueens = (): ReactElement => {
     const dispatch = useDispatch();
     const classes = useStyles();
     const boardSizes = [4, 5, 6, 7, 8, 9, 10];
+
+    const CongratsDialog = () => {
+        if (!boardState.showCongrats)
+            return null;
+
+        return createPortal(
+            <div style={{
+                position: "fixed",
+                inset: 0,
+                background: "rgba(0, 0, 0, 0.5)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center"
+            }}>
+                <div style={{
+                        background: "#fff",
+                        padding: "5px 8px",
+                        borderRadius: "10px"
+                    }}>
+                    <h2 style={{margin: "10px 5px", color: "#11ab11"}}>
+                        Congratulations! Well done ^_^
+                    </h2>
+                    <button style={{margin: "50px auto 10px", display: "block"}} className='primary' 
+                        onClick={() => dispatch(removeErrorBoard(false))}>Close</button>
+                </div>
+            </div>
+        , document.body)
+    }
 
     useEffect(() => {
         let eachQueenEachRow = false;
@@ -153,7 +178,7 @@ export const Nqueens = (): ReactElement => {
         if (answer.size === 0) {
             dispatch(removeErrorBoard(true))
         } else {
-            (document.querySelector('#divCongrats') as HTMLDivElement).style.display = 'none';
+            //(document.querySelector('#divCongrats') as HTMLDivElement).style.display = 'none';
             const tempErrBoard = cloneArray(boardState.errorBoard);
 
             for (let i = 0, n = boardState.size; i < n; i++)
@@ -192,13 +217,8 @@ export const Nqueens = (): ReactElement => {
             className += ' black';
         }
 
-        if (boardState.board[rowIdx][colIdx]) {
-            if (isWhiteCell) {
-                className += ` ${classes.queen}`;
-            } else {
-                className += ` ${classes.whiteQueen}`;
-            }
-        }
+        if (boardState.board[rowIdx][colIdx])
+            className += ` ${classes.queen}`;
 
         if (boardState.errorBoard[rowIdx][colIdx]) {
             className += ` ${classes.border}`;
@@ -209,10 +229,11 @@ export const Nqueens = (): ReactElement => {
 
     return (
         <Container className='main-container'>
-            <Grid id='divCongrats' container direction='row' style={{display: boardState.showCongrats ? 'block' : 'none', 
+            {/*<Grid id='divCongrats' container direction='row' style={{display: boardState.showCongrats ? 'block' : 'none', 
                                                                     textAlign: 'center', padding: '10px'}}>
                 <h1 style={{color: 'blue'}}>Congratulations! Well done ^_^</h1>
-            </Grid>
+            </Grid>*/}
+            <CongratsDialog />
 
             <Grid container direction='row'>
                 <Grid item xs={12} lg={5} id='select-area' style={{textAlign: 'center'}}>
@@ -226,11 +247,12 @@ export const Nqueens = (): ReactElement => {
                     </Grid>
 
                     <Grid container direction='row'>
-                        <Grid item xs={12} lg={4} style={{ marginTop: 30, marginBottom: 20, textAlign: 'center' }}>
-                            <img id='img-queen' alt='' src={process.env.PUBLIC_URL + '/img/queen-piece.jpg'} />
+                        <Grid item xs={12} lg={4} style={{marginTop: 30, marginBottom: 20, textAlign: 'center'}}>
+                            <img id='img-queen' alt='' src={process.env.PUBLIC_URL + '/img/queen.png'} />
                         </Grid>
-                        <Grid item xs={12} lg={8} style={{ marginTop: 30, marginBottom: 20, lineHeight: '1.5rem',
-                                                           display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Grid item xs={12} lg={8} style={{
+                                                    marginTop: 30, marginBottom: 20, lineHeight: '1.5rem',
+                                                    display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
                             <p>Pick any cell to set queen. Note that every row, column and diagonal only have one queen.</p>
                         </Grid>
                     </Grid>
@@ -241,7 +263,8 @@ export const Nqueens = (): ReactElement => {
                     </Grid>
                 </Grid>
                 
-                <BoardView board={boardState.board} getRowClassNames={getRowClassNames} getCellClassNames={getCellClassNames} setQueen={setQueen} />
+                <BoardView board={boardState.board} getRowClassNames={getRowClassNames} 
+                                getCellClassNames={getCellClassNames} setQueen={setQueen} />
             </Grid>
         </Container>
     )
