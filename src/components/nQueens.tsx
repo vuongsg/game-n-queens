@@ -241,7 +241,7 @@ export const Nqueens = (): ReactElement => {
                         <InputLabel id='label-size'>Select size for the board</InputLabel>
                         <Select labelId='label-size' value={boardState.size} onChange={changeSize}>
                             {
-                                boardSizes.map(m => <MenuItem value={m}>{m} x {m}</MenuItem>)
+                                boardSizes.map(m => <MenuItem key={m} value={m}>{m} x {m}</MenuItem>)
                             }
                         </Select>
                     </Grid>

@@ -1,10 +1,3 @@
-$CELL_SIZE: 50px;
-$CELL_MEDIUM_SIZE: 40px;
-$CELL_SMALL_SIZE: 34px;
-$CELL_TINY_SIZE: 28px;
-$white: #fff;
-$green: #71c07bcf;
-
 #img-queen {
     max-width: 100px;
     object-fit: cover;
@@ -15,6 +8,7 @@ $green: #71c07bcf;
     display: grid;
     grid-auto-rows: minmax(auto, max-content);
     padding-top: 30px;
+    margin-bottom: 10px;
 }
 
 .row-board {
@@ -22,42 +16,5 @@ $green: #71c07bcf;
 
     &.second-more {
         margin-top: -4px;
-    }
-}
-
-.cell-board {
-    display: inline-flex;
-    width: $CELL_SIZE;
-    height: $CELL_SIZE;
-    cursor: pointer;
-    border: 1px $green solid;
-
-    &.white {
-        background-color: $white;
-    }
-
-    &.black {
-        background-color: $green;
-    }
-}
-
-@media screen and (min-width: 700px) and (max-width: 1500px) {
-    .cell-board {
-        width: $CELL_MEDIUM_SIZE;
-        height: $CELL_MEDIUM_SIZE;
-    }
-}
-
-@media screen and (min-width: 401px) and (max-width: 699px) {
-    .cell-board {
-        width: $CELL_SMALL_SIZE;
-        height: $CELL_SMALL_SIZE;
-    }
-}
-
-@media screen and (max-width: 400px) {
-    .cell-board {
-        width: $CELL_TINY_SIZE;
-        height: $CELL_TINY_SIZE;
     }
 }
