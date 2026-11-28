@@ -208,13 +208,13 @@ export const Nqueens = (): ReactElement => {
     }
 
     const getCellClassNames = (rowIdx: number, colIdx: number): string => {
-        let className = 'cell-board';
+        let className = '';
 
         const isWhiteCell = ((colIdx & 1) === 0 && (rowIdx & 1) === 0) || ((colIdx & 1) === 1 && (rowIdx & 1) === 1);
         if (isWhiteCell) {
             className += ' white';
         } else {
-            className += ' black';
+            className += ' green';
         }
 
         if (boardState.board[rowIdx][colIdx])

@@ -27,7 +27,7 @@ const BoardView: React.FC<IBoardProps> = (props) => {
             background-color: ${WHITE};
         }
 
-        &.black {
+        &.green {
             background-color: ${GREEN};
         }
         
